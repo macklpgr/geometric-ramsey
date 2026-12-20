@@ -1,0 +1,1170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{
+ pdftitle={Monochromatic cliques in random geometric colourings},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Diagonal Ramsey constructions and vertex deletion. AI-generated mathematics and text, prepared with OpenAI Codex. Earlier AI reviews by Claude Fable and Gemini Neon XHigh. No human review. Lean checks five auxiliary statements only. No priority claim.},
+ pdfkeywords={Ramsey theory, random geometric graphs, Gram matrices, vertex deletion, relative entropy},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Monochromatic cliques in random geometric colourings}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+ {-3ex plus -1ex minus -.2ex}{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+ {-2.5ex plus -.8ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ber}{D_{\mathrm{Ber}}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\para}[1]{\par\smallskip\noindent{\color{coal}\bfseries #1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.055}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Monochromatic cliques in\\random geometric colourings\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 20 December 2026}\par}
+\endgroup\vspace{10pt}
+
+\noindent\begingroup\small\textbf{Abstract.}
+Assign independent Gaussian or spherical vectors in dimension $d$
+to the vertices of a complete graph. Colour every edge by the same
+measurable rule on the inner product of its endpoints. If $d/k\to\infty$
+and $n\ge2^{(1/2+\eta)k}$ for fixed $\eta>0$, one colour chosen in
+advance contains a $K_k$ with high probability even after deletion of
+any fixed fraction below $2\eta/(1+2\eta)$ of the vertices. We give
+an exponential tail for the largest set avoiding such a clique.
+The result extends to randomized rules on matrices of inner products.
+For one vector per vertex with $d/k^2\to\infty$,
+$(1+\eps)(k/e)2^{(k-1)/2}$ vertices suffice for a monochromatic
+$K_k$ with high probability for each fixed $\eps>0$. The proof controls a Gaussian change of
+measure on every subset of a proposed clique.\par\endgroup
+
+\section{The model and the deletion bound}\label{sec:model}
+Let $k\to\infty$. Fix a finite nonempty index set of blocks.
+At each vertex $u\in[n]$ and in each block $j$, draw $r_j$ vectors
+$X_{uja}$, $1\le a\le r_j$, in $\R^{d_j}$. All draws are independent. Each block uses either standard
+Gaussians or uniform points on the unit sphere. For $u\ne v$ form
+\[
+ Y_j(u,v)_{ab}=c_j\ip{X_{uja}}{X_{vjb}},\qquad
+ c_j=d_j^{-1/2}\ \text{(Gaussian)}\quad\text{or}\quad
+ c_j=d_j^{1/2}\ \text{(spherical)}.
+\]
+Given the labels, colour edges independently, red with probability
+$w((Y_j(u,v))_j)$ and blue otherwise. The same measurable
+$w:\prod_j\R^{r_j\times r_j}\to[0,1]$ is used on all edges and satisfies
+$w((Y_j^\top)_j)=w((Y_j)_j)$. The rule, block count, positive integer
+sizes and block types may all vary with $k$ and $n$. Put
+\[
+ S=k\sum_j r_j^3/d_j,\qquad
+ \Ber(q\|p)=q\log(q/p)+(1-q)\log((1-q)/(1-p)),
+\]
+using natural logarithms, $[n]=\{1,\ldots,n\}$ and continuity at $q=1$.
+
+\begin{theorem}[Vertex deletion]\label{thm:main}
+Fix $\eta>0$, let $n\ge 2^{(1/2+\eta)k}$ and suppose $S=o(1)$.
+There is a colour $\chi$ chosen before sampling such that the largest
+number $F_n$ of vertices inducing no $K_k$ of colour $\chi$ satisfies,
+for $p=(1+2\eta)^{-1}$ and every fixed $p<q\le1$,
+\[
+ \E F_n\le (p+o(1))n,\qquad
+ \PP(F_n\ge qn)\le \exp\{-n(\Ber(q\|p)-o(1))\}.
+\]
+In particular, the probability of no monochromatic $K_k$ is at most
+$\exp\{-n(\log(1+2\eta)-o(1))\}$.
+\end{theorem}
+
+\noindent
+Thus, with probability tending to one, every deletion of at most
+$\delta n$ vertices leaves a clique in the same colour, for any fixed
+$\delta<1-p$. The choice of vertices may depend on the entire sample.
+
+For example, take two independent spherical vectors per vertex in one
+block. A rule may test the sign of the determinant of the $2\times2$
+matrix $Y_1(u,v)$, or apply an oscillating function to that determinant.
+Here $S=8k/d_1$. No bound on the frequency is required.
+
+\newpage
+\section{The diagonal benchmark}\label{sec:benchmark}
+Write $R(k,k)$ for the least $n$ such that every red--blue colouring of
+$K_n$ contains a monochromatic $K_k$. In the independent fair colouring
+the expected number of such cliques is $2\binom nk 2^{-N}$, where
+$N=\binom k2$. Put
+\[
+             n_*=\frac{k}{e}\,2^{(k-1)/2}.
+\]
+At $n\sim n_*$ the expectation is
+$(1+o(1))\,2(n/n_*)^k/\sqrt{2\pi k}$ by Stirling's formula.
+In particular it tends to zero at $\lfloor n_*\rfloor$, giving the
+classical probabilistic bound of Erd\H{o}s~\cite{Erdos} to leading order.
+An exponential improvement by the same first-moment argument would
+require reducing the monochromatic probability by $\exp(-\Omega(k^2))$
+relative to the fair colouring.
+
+The distinction between equal and unequal clique orders matters here.
+For work on unequal orders see \cite{HMS,LN,MSX}, and for the
+zero-gap comparison see \cite[proof of Theorem~1.5]{B}.
+Our argument uses the same order for the two colours when balancing
+their probabilities.
+
+For spherical threshold graphs, Devroye et al.~\cite{DGLU} studied
+clique numbers in high dimension. Deka, Luo and Wu~\cite{DLW}
+study rare events including complete graphs in geometric threshold
+models. Here we allow a common measurable rule on cross-products,
+without a monotonicity assumption. We ask how many vertices can
+remain after an adversary has destroyed every clique in a colour
+fixed before sampling.
+
+We assume $n\ge k$ when discussing a specified $k$-set.
+
+\begin{theorem}[Clique probabilities and sample sizes]\label{thm:sample}
+There are absolute constants $C<\infty$ and $s_0>0$ with the following
+property. If $S\le s_0$, some deterministic choice of colour $\chi$
+satisfies, for all sufficiently large $k$,
+\begin{equation}\label{eq:sample}
+ \PP([k]\text{ spans a }\chi\text{-clique})\ge
+ 2^{-N}\exp\{-C(k+k^2S)\}.
+\end{equation}
+With probability tending to one there is a $\chi$-coloured $K_k$ if
+\[
+              n\ge k\,2^{k/2}\exp\{C(1+kS)\}.
+\]
+If $kS=o(1)$, the probability in \eqref{eq:sample} is at least
+$2^{-N}\exp\{-o(k)\}$ for a suitable colour, and for each fixed
+$\eps>0$ the same colour occurs on a $K_k$ with probability tending
+to one when $n\ge(1+\eps)n_*$.
+\end{theorem}
+
+The estimates hold along every sequence of admissible rules.
+For $S=o(1)$, \eqref{eq:sample} precludes the exponential first-moment
+saving. Even a large expected count leaves open how often a sample
+contains a clique. The second assertion guarantees a clique with high
+probability on a constant multiple of $k2^{k/2}$ vertices when
+$kS=O(1)$. Smaller samples may suffice, as a constant rule gives a
+clique at $n=k$. The two theorems may select different colours.
+
+\para{Scope}
+A rule sees only cross inner products. It has no access to the lengths
+of Gaussian labels separately, to inner products within a vertex, or
+to an ordering of the endpoints. Thus a general Gaussian distance test
+falls outside the model. Even for a single inner product the deletion
+theorem requires $d/k\to\infty$. The results allow exceptional choices
+of the labels and coins. They give no upper bound on $R(k,k)$.
+
+\para{Proof outline}
+We change the law of a single edge, then put independent copies of that
+law on a proposed clique. The Gram determinant corrects the cost of this
+independence. Its contribution from the conditional mean can have either
+sign and can be of order $k^2$. We choose the Gaussian shift and the
+colour together to control this term. The cost must also be controlled
+on every possible intersection of two cliques. This requires a signed
+estimate for triangles, uniform over subsets. Finally we count larger
+cliques through each vertex. A set avoiding smaller cliques can keep
+only a limited number of vertices from each larger one.
+
+\section{A change of measure on edges}\label{sec:setup}
+Write $\norm{\cdot}_F$ for the Frobenius norm and use its Euclidean
+sum on tuples, so $\norm{V}_F^2=\sum_j\norm{V_j}_F^2$. Write
+$\norm{\cdot}$ for the operator norm and $\norm{\cdot}_*$ for the
+sum of singular values. Set
+\[
+ a_j=\sqrt{d_j}/k,\qquad g(x)=\log(1+x)-x+x^2/2\quad(x>-1).
+\]
+Functions of symmetric matrices are understood spectrally.
+
+Let $R_V$ be the law of an edge tuple $Y$ with all entries independent
+normal of variance one and mean tuple $V$, together with the colour
+drawn by $w$. We take each $V_j$ symmetric. A rule given only on
+feasible inputs can be extended by $1/2$ elsewhere. For a colour $\chi$
+of positive probability $p_\chi$ under $R_V$, write
+\[
+ Q_e=R_V(\,\cdot\mid\chi),\qquad Z=\E_{Q_e}Y,\qquad
+ D_0=-\log p_\chi+\ip{V}{Z}_F-\tfrac12\norm V_F^2 .
+\]
+Simultaneous transposition gives $Z_j=Z_j^\top$. For probability laws
+$U\ll W$, let $D(U\|W)=\int\log(dU/dW)\,dU$. Gaussian density ratios,
+with the common colour kernel cancelling, give
+\begin{equation}\label{eq:KL}
+ D_0=D(Q_e\|R_0),\qquad
+ D_0-\tfrac12\norm Z_F^2=D(Q_e\|R_Z)\ge0 .
+\end{equation}
+Here the colour is part of the observation, even for a randomized rule.
+The last inequality follows from convexity of $t\log t$.
+
+For $0<s\le1$ with $I+sZ_j/a_j\succ0$ in every block, define
+\begin{equation}\label{eq:F}
+ f(s)=sD_0-\sum_j\frac{a_j^2}{s}\tr g(sZ_j/a_j).
+\end{equation}
+The principal cost on $\ell=sk$ vertices will be $k\ell f(s)/2$.
+The term involving $g$ comes from a rank at most $r_j$ contribution
+in block $j$. Section~\ref{sec:uniform} will derive the approximation.
+
+\begin{lemma}[Choice of colour and shift]\label{lem:choice}
+There are absolute constants $C_1$ and $\gamma>0$ such that one can
+choose $V,\chi$ with
+\begin{equation}\label{eq:bounds}
+ p_\chi\ge1/4,\qquad \norm V_F+\norm Z_F\le C_1,\qquad
+ I+Z_j/a_j\succeq I/4\quad\text{for every }j
+\end{equation}
+and
+\begin{equation}\label{eq:slope}
+             f(s)\le\log 2-\gamma(1-s)\qquad(0<s\le1).
+\end{equation}
+When $\lambda=\max_j a_j^{-1}$ tends to zero the choice can also
+satisfy $\norm V_F=O(\lambda)$.
+\end{lemma}
+
+\noindent
+The notation $A\succeq B$ means that $A-B$ is positive semidefinite.
+We first prove the endpoint bound $f(1)\le\log 2$. The shift will
+cancel a derivative of the average cost when the colours are close
+to balance. Away from balance we can spend the surplus probability
+of the dominant colour to control its cost alone.
+
+\subsection{A continuous prescription}
+If one colour has zero $R_0$-probability, take $V=0$ and the other
+colour. Then $Z=0$, $f=0$ and the lemma is immediate. Otherwise the
+two probabilities $p=R_V(\mathrm{red})$ and $q=1-p$ are positive for
+all $V$. They and the conditional means $Z^\chi$ are continuous in
+$V$ by local dominated convergence against Gaussian densities.
+
+Let $W$ take the values $W_R=\sqrt{q/p}$ and $W_B=-\sqrt{p/q}$ with
+probabilities $p,q$. Thus $\E W=0$, $\E W^2=1$ and
+$H=\E W^3=(q-p)/\sqrt{pq}$. There is a symmetric tuple $U$ with
+\[
+              Z^\chi=V+W_\chi U,\qquad \norm U_F^2\le 2/\pi .
+\]
+Indeed the representation follows by averaging. If $U\ne0$, project
+$Y-V$ on $U/\norm U_F$ to get a standard normal $X$. For the standard
+normal density $\phi$ and distribution function $\Phi$, take
+$\Phi(u)=q$. Since $(X-u)(\ind_{\rm red}-\ind_{\{X>u\}})\le0$,
+\[
+ \sqrt{pq}\,\norm U_F=\E[X\ind_{\rm red}]\le\phi(u).
+\]
+The product $\Phi(u)\Phi(-u)/\phi(u)^2$ equals
+$\int_0^\infty\int_0^\infty
+ e^{-(v^2+w^2)/2+u(v-w)}\,dv\,dw$ by translation. Averaging the
+integrand with its transpose bounds the integral below by $\pi/2$.
+
+For each eigenvalue $x$ of $U_j/a_j$ we prescribe a new shift
+eigenvalue $a_j t(x)$ in the same eigenspace. The prescription depends
+on $p$. When $1/4\le p\le3/4$, use the nonnegative root
+\begin{equation}\label{eq:root}
+                    t(1+t+Hx)=x^2.
+\end{equation}
+At $x=0$ take $t=0$. The reason for this choice is the identity
+\begin{equation}\label{eq:harm}
+                  \E(1+t+xW)^{-1}=1 .
+\end{equation}
+Indeed $W_R+W_B=H$ and $W_RW_B=-1$, so the product of the two
+denominators is $1+t+Hx$, positive by \eqref{eq:root} for $x\ne0$.
+Their weighted mean is $1+t>0$. Both are positive and the numerator
+after taking the weighted reciprocal sum is also $1+t+Hx$. In
+particular each denominator is at least its probability.
+
+Outside this interval put $b=\min(p,q)$ and let $D$ denote the more
+probable colour. Let $t_0$ be the root \eqref{eq:root} computed with
+$p$ replaced by the nearer endpoint, keeping $x$ fixed. Put
+$t_1=\max(0,-xW_D)$ with the actual probabilities. Use
+\[
+ t=(1-\theta)t_1+\theta t_0,\qquad
+ \theta=\max\{0,100(b-6/25)\}.
+\]
+This agrees continuously at both joins. Throughout, $0\le t\le C|x|$
+with an absolute $C$, since the root satisfies $t^2\le x^2+|Hx|t$
+with bounded $H$ where it is used.
+
+The resulting map $V\mapsto(a_jt(U_j/a_j))_j$ is continuous, including
+at repeated eigenvalues. For instance on a compact neighbourhood one
+can approximate the continuous scalar function of $p,x$ uniformly by
+polynomials. Its image has Frobenius norm at most $C\sqrt{2/\pi}$.
+Brouwer's fixed point theorem~\cite{Brouwer} on the closed ball of
+this radius gives a fixed point. The space is finite dimensional at
+each $k$. There $V_j$ commutes with $U_j$ and the eigenvalues of
+$Z_j^\chi/a_j$ are $t+xW_\chi$.
+
+\subsection{The cost at the fixed point}
+Put $\psi(y)=y-\log(1+y)$. In sums below each eigenvalue $x$ carries
+the weight $a_j^2$ of its block, with multiplicity. For a colour with
+positive denominators, expanding \eqref{eq:F} gives
+\begin{equation}\label{eq:cost}
+ -f_\chi(1)=\log p_\chi+
+ \sum_{j,x}a_j^2\{\tfrac12 x^2 W_\chi^2-\psi(t+xW_\chi)\}.
+\end{equation}
+Here $f_\chi$ uses that colour's own mean and entropy.
+
+\para{Balanced probabilities}
+For $1/4\le p\le3/4$, average \eqref{eq:cost} with weights $p,q$.
+The expression in braces averages to
+$h(x)=\E\log(1+t+xW)-t+x^2/2$. Holding $p$ fixed,
+\eqref{eq:harm} cancels the derivative of $t$. For $x\ne0$ it also
+gives $\E[W/(1+t+xW)]=-t/x$, so $h'(x)=x-t/x$.
+Completing a square in \eqref{eq:root} gives
+\[
+        t=(1+H^2/4)x^2-(t+Hx/2)^2\le (1+H^2/4)x^2.
+\]
+Thus $h'(x)\ge-H^2x/4$ for $x>0$, with the inequality reversed
+for $x<0$. Integrating from zero gives $h(x)\ge-H^2x^2/8$ on both
+sides. Since $\sum_{j,x}a_j^2 x^2=\norm U_F^2\le2/\pi$, the average of
+$\log 2-f_\chi(1)$ is at least
+\[
+ p\log(2p)+q\log(2q)-H^2/(4\pi)
+ \ \ge\ H^2\bigl(pq/2-1/(4\pi)\bigr)\ \ge\ 0.
+\]
+Indeed the entropy expression has second derivative $1/(pq)\ge4$
+and minimum zero at $1/2$, and $pq\ge3/16$. Choose a colour attaining
+at least the average.
+
+\para{Dominant colour}
+For $b\le6/25$ take $D$. Then $t+xW_D=\max(0,xW_D)$, so
+$\psi(t+xW_D)\le x^2W_D^2/2$ by integration. Thus
+$f_D(1)\le-\log(19/25)$.
+
+\para{The transition}
+For $6/25\le b\le1/4$ choose $D$. Put $y=|x|/\sqrt3$ and
+$y'=|xW_D|\le y$. We need
+\begin{equation}\label{eq:trans}
+         1+t+xW_D\ge3/4,\qquad \psi(t+xW_D)\le9y^2/4 .
+\end{equation}
+These hold at $t_1$, so by convexity it suffices to check $t_0$.
+
+If $xW_D\ge0$, then $t_0(1+t_0-2y)=3y^2$. Set $u=t_0+y$, so
+$y=u(1+u)/(1+4u)$. Monotonicity on $[0,\infty)$ reduces the claim
+to $\psi(u)\le9y^2/4$. The derivative of $9y^2/4-\psi(u)$ is
+$uP(u)/((1+u)(1+4u)^3)$, where
+\[
+ P(u)=\tfrac92(1+u)^2(1+2u+4u^2)-(1+4u)^3.
+\]
+For $v\ge0$ the identities
+\begin{align*}
+ P(1+v)&=1+6v+\tfrac{87}2v^2+53v^3+18v^4,\\
+ (1+v)^4P(1/(1+v))&=1-2v+\tfrac{63}2v^2+20v^3+\tfrac72v^4
+\end{align*}
+give positivity on both ranges. The difference vanishes at zero.
+
+If $xW_D<0$, then $t_0(1+t_0+2y)=3y^2$, whence $0\le t_0<y$.
+Now $u=y-t_0$ satisfies $y(1-4u)=u(1-u)$. By continuity from zero
+$u<1/4$, since equality is impossible. Thus $t_0-y'\in[-u,t_0]$.
+At the endpoints $\psi(-u)\le u^2/(2(1-u))$ and
+$\psi(t_0)\le t_0^2/2$, both at most $2y^2/3$. This proves
+\eqref{eq:trans}. As $W_D^2\ge6/19$ and $9y^2/4=3x^2/4$, we obtain
+\[
+ \log2-f_D(1)\ge
+ \log(3/2)-\left(\tfrac34-\tfrac3{19}\right)\tfrac2\pi>0,
+\]
+using $\pi>3$ and $\log(3/2)>2/5$ (integrate $1/x$ by the midpoint
+lower bound). This completes the endpoint proof. All selected colours
+satisfy \eqref{eq:bounds}, since $|W_\chi|\le\sqrt3$.
+
+\subsection{Smaller intersections and small shifts}
+For $x>-1$,
+\[
+ xg'(x)-g(x)=x^2/2+x/(1+x)-\log(1+x)\le x^2/2,
+\]
+since the last two terms have maximum zero at zero. Differentiating
+\eqref{eq:F} and applying \eqref{eq:KL} gives
+\[
+ f'(s)\ge D_0-\tfrac12\norm Z_F^2
+          =D(Q_e\|R_Z)\ge-\log R_Z(\chi)\ge0 .
+\]
+The penultimate inequality follows by conditioning $R_Z$ on $\chi$.
+If $p_\chi\ge19/25$, the endpoint already has fixed slack. Otherwise
+Cauchy--Schwarz and $\E_{R_Z}(dR_V/dR_Z)^2=e^{\norm{V-Z}_F^2}$ give
+\[
+ R_Z(\chi^c)\ge R_V(\chi^c)^2e^{-\norm{V-Z}_F^2}
+ \ge (6/25)^2 e^{-C_1^2}.
+\]
+This gives an absolute positive lower bound on $f'$ in the latter case.
+Together these estimates prove \eqref{eq:slope}.
+
+For $\lambda\to0$, if a colour has $R_0$-probability at least $3/5$,
+take that colour with $V=0$. Its mean has bounded norm by the projection
+bound, so $\sum_j a_j^2|\tr g(Z_j/a_j)|=O(\lambda)$ by the cubic
+bound near zero. The endpoint has fixed slack and \eqref{eq:bounds}
+holds for large $k$. Otherwise both probabilities stay in $[1/4,3/4]$
+on a fixed small ball around zero, since the change in either is at
+most $(e^{\norm V_F^2}-1)^{1/2}$ by Cauchy--Schwarz. In this ball
+$|x|\le C\lambda$ and \eqref{eq:root} gives $t=O(x^2)$ uniformly.
+The image norm is then $O(\lambda)\norm U_F$, so the map preserves
+the ball and its fixed point has the required size. This proves
+Lemma~\ref{lem:choice}.\hfill$\square$
+
+\section{The two laws on a clique}\label{sec:laws}
+Fix the choice of Lemma~\ref{lem:choice} at order $k$. We use that
+same choice at every restriction to $\ell\le k$ vertices. Assume
+$S\le s_0\le1/2$, so $\ell r_j\le d_j/2$ for all $j$.
+For one block write $r=r_j$, $d=d_j$ and $m=\ell r$. Let $M$ be the
+ordinary Gram matrix of the $m$ vectors in vertex order. We observe
+the full matrix
+\[
+ G=(M-dI)/\sqrt d\quad\text{or}\quad G=\sqrt d\,(M-I)
+\]
+in the Gaussian or spherical case, respectively. The $(u,v)$
+submatrix for $u\ne v$ is $Y_j(u,v)$. Write $\calD_\ell$ for the
+domain where $I+G_j/\sqrt{d_j}$ is positive definite for every $j$,
+with spherical diagonals fixed at zero in $G_j$.
+
+Let $P_\ell$ be the actual law of the full matrices and colours.
+Under the independent reference law $P_\ell^0$, each $G_j$ is
+symmetric with independent standard normals above the diagonal and
+independent $N(0,2)$ entries on the diagonal, replaced by zeros for
+a spherical block. Blocks are independent and colours use the same
+kernel as before. Under $Q_\ell$ replace the observations on distinct
+edges, independently, by $Q_e$. Leave the within-vertex entries
+independent with their reference laws. These three families are each
+consistent under restriction. Independence between blocks on the same
+edge need not survive under $Q_\ell$.
+
+\begin{lemma}[Gram density]\label{lem:density}
+On $\calD_\ell$ the log density of $P_\ell$ relative to $P_\ell^0$
+is the sum over blocks of
+\begin{equation}\label{eq:gram}
+ A_{m,d}+\frac{d-m-1}{2}\log\det(I+G/\sqrt d)
+        -\frac{\sqrt d}{2}\tr G+\frac14\tr G^2,
+ \qquad |A_{m,d}|\le C m^3/d .
+\end{equation}
+The value of $A_{m,d}$ may depend on block type. The bound is absolute. Outside this domain the
+density is zero, up to null sets.
+\end{lemma}
+
+\begin{proof}
+For Gaussian vectors write $M=LL^\top$ using successive orthogonal
+projections, with $L$ lower triangular and positive on the diagonal.
+Conditional on previous vectors the new coordinates along their
+orthonormal basis are independent standard normals, independent of the
+perpendicular length $L_{ii}\sim\chi_{d-i+1}$. These conditional laws
+are constant, so all lower triangular entries are independent.
+The density of $\chi_\nu$ at $x>0$ is
+$2^{1-\nu/2}x^{\nu-1}e^{-x^2/2}/\Gamma(\nu/2)$ by polar coordinates.
+The Jacobian of $L\mapsto M$ is $2^m\prod_i L_{ii}^{m+1-i}$, since
+row $i$ contributes $\prod_{h<i}L_{hh}$ for its first $i-1$ entries
+and $2L_{ii}$ for the last. Division gives the density on the
+independent entries of $M>0$,
+\[
+ \frac{(\det M)^{(d-m-1)/2} e^{-\tr M/2}}
+ {2^{dm/2}\Gamma_m(d/2)},\qquad
+ \Gamma_m(d/2)=\pi^{m(m-1)/4}\prod_{i=0}^{m-1}\Gamma((d-i)/2).
+\]
+The correlation matrix $R$ of these vectors is the spherical Gram
+matrix. Writing $M_{ab}=\sqrt{M_{aa}M_{bb}}R_{ab}$ gives Jacobian
+$\prod_i M_{ii}^{(m-1)/2}$ on the off-diagonal entries. The powers
+of $M_{ii}$ become $d/2-1$. Integrating gives density
+$\Gamma(d/2)^m(\det R)^{(d-m-1)/2}/\Gamma_m(d/2)$ on $R>0$ with
+unit diagonal.
+
+Changing to $G$ and dividing by the reference density, proportional
+to $\exp(-\tr G^2/4)$, gives the variable terms of \eqref{eq:gram}.
+For the sphere, putting $h=\binom m2$, the log constant is
+\[
+ m\log\Gamma(d/2)-\log\Gamma_m(d/2)+\tfrac h2\log(2\pi/d).
+\]
+Stirling's formula with remainder $O(1/x)$ for $\log\Gamma(x)$ gives,
+by expanding $\log(1-i/d)$ for $i\le d/2$,
+\[
+ \log\Gamma(d/2)-\log\Gamma((d-i)/2)
+   =\tfrac i2\log(d/2)+O((1+i^2)/d).
+\]
+The main terms cancel since $\sum_{i<m}i=h$ with indices starting at
+zero. In the Gaussian case evaluate at $G=0$. Conditional on zero
+diagonal fluctuations the off-diagonal scaling is exactly the spherical
+one, by independence of lengths and directions. The extra log constant
+is $m$ times the log density ratio at zero of $(\chi_d^2-d)/\sqrt d$
+to $N(0,2)$. This ratio is
+$\sqrt{4\pi d}\,d^{d/2-1}e^{-d/2}/(2^{d/2}\Gamma(d/2))=1+O(1/d)$
+by Stirling. This proves the uniform bound. The edge kernels cancel
+in both cases.
+\end{proof}
+
+We use the likelihood $L_\ell=d(Q_\ell|_{\calD_\ell})/dP_\ell$,
+where the restriction is \emph{unnormalized}. It is zero off the
+domain or if any edge has the wrong colour. We take $\log 0=-\infty$,
+so infeasible data have infinite absolute log-likelihood error. Otherwise use the fixed
+version
+\begin{equation}\label{eq:L}
+ \log L_\ell=\binom\ell2 D_0+
+ \sum_{u<v}\ip{V}{Y(u,v)-Z}_F
+ -\log(dP_\ell/dP_\ell^0).
+\end{equation}
+Indeed each edge contributes the Gaussian shift and the factor
+$1/p_\chi$ on its colour event. The density in Lemma~\ref{lem:density}
+is positive inside the domain. This construction makes no assumption
+of global absolute continuity of $Q_\ell$ with respect to $P_\ell$.
+
+\section{Simultaneous likelihood bounds}\label{sec:uniform}
+For $A\subseteq[k]$ write $G_j[A]$ for compression to the vectors at
+vertices of $A$. Write $L_\ell(A)$ for \eqref{eq:L} on the induced data.
+Set
+\[
+ \ell=|A|,\quad b=k-\ell,\quad
+ \tau=\min(1,\lambda)+\norm V_F,\quad
+ M_\ell=\frac{k\ell}{2} f(\ell/k)-\frac{\ell}{2}D_0 .
+\]
+Thus $M_\ell=\binom\ell2 D_0-\frac12\sum_j d_j\tr g(\ell Z_j/\sqrt{d_j})$.
+We retain the linear correction in $\ell$ because it affects the
+constant in the sample size.
+
+\begin{proposition}\label{prop:uniform}
+For each $0<\rho<1$ there are $C_\rho<\infty$ and $s_\rho>0$ such
+that if $S\le s_\rho$ and $k$ is sufficiently large, with $Q_k$-probability
+at least $1-\rho$ the sample belongs to $\calD_k$ and simultaneously
+for every nonempty $A\subseteq[k]$,
+\begin{equation}\label{eq:master}
+ \left|\log L_\ell(A)-M_\ell\right|
+ \le C_\rho\left[\ell(kS+\sqrt{kS})+k\sqrt{\ell S}+
+ \tau\begin{cases}
+ \ell\sqrt k,&\ell<k/2,\\
+ k(1+\sqrt b),&\ell\ge k/2 .
+ \end{cases}\right]
+\end{equation}
+If $S=o(1)$, the maximum over $A$ of the error divided by $k\ell$ tends
+to zero in $Q_k$-probability. In that case also
+\begin{equation}\label{eq:singleton}
+           \max_{v\in[k]}|\log L_1(\{v\})|=o_{\PP}(1)
+           \quad\text{under }Q_k .
+\end{equation}
+\end{proposition}
+
+\noindent
+All probabilities and moments in this section use $Q_k$.
+Bounds denoted $O_\rho$ hold simultaneously over the indicated sets.
+For each of the finitely many estimates below one can make its
+exceptional probability as small as desired by increasing the implied
+constant or decreasing $s_\rho$. Allocate a total of at most $\rho$
+to their union. Absolute constants may change between lines.
+
+\subsection{Centred matrices and spectral bounds}
+Let $J_k$ be the matrix of ones. Decompose
+\[
+ H_j=(J_k-I_k)\otimes Z_j/\sqrt{d_j},\qquad
+ B_j=G_j-\sqrt{d_j}H_j,\qquad X_j=B_j/\sqrt{d_j}.
+\]
+In particular $B_j$ is centred even on the diagonal vertex blocks.
+The joint vector of centred entries on one edge is subgaussian in
+every direction, with an absolute constant. In detail, before centring
+the entries have law bounded by four times $N(V,I)$, since
+$p_\chi\ge1/4$. Thus any centred unit projection $U$ satisfies
+$\E e^{cU^2}\le C$ for absolute $c,C$, using also \eqref{eq:bounds}.
+For $|t|\le1$ Taylor's formula and $\E U=0$ give
+$\E e^{tU}\le1+Ct^2$. For $|t|>1$ use $tU\le cU^2+t^2/(4c)$.
+Hence $\E e^{tU}\le e^{Ct^2}$ for all $t$.
+
+Independence across edges and the Gaussian within-vertex entries now
+give, for deterministic coefficient matrices $C_j$ and $u>0$,
+\begin{equation}\label{eq:linear}
+ \PP\left(\left|\sum_j\ip{C_j}{B_j}_F\right|>u\right)
+ \le 2\exp\left(-\frac{cu^2}{\sum_j\norm{C_j}_F^2}\right).
+\end{equation}
+Indeed combine transposed coefficients first, increasing squared norm
+by at most a factor two, multiply moment bounds and optimize the
+exponential Markov inequality. Zero coefficients give zero fluctuation.
+This argument requires no independence between blocks on an edge.
+
+For each block
+\begin{equation}\label{eq:op}
+ \E\norm{B_j}^h\le C_h(kr_j)^{h/2}\quad(h=2,4),\qquad
+ \E\sum_j\norm{X_j}^2\le CS .
+\end{equation}
+To see this, apply \eqref{eq:linear} to $uu^\top$ for unit $u$ on
+a $1/4$-net in dimension $kr_j$. A maximal separated set has at most
+$9^{kr_j}$ points by packing disjoint balls of radius $1/8$.
+Approximating a maximizing unit vector bounds the norm by twice the
+maximum absolute quadratic form on the net. Integrating the resulting
+tail $\min(1,2\cdot9^{kr_j}e^{-ct^2})$ at norm $2t$ proves the moment
+bounds. The same argument on a single vertex uses dimension $r_j$.
+
+The eigenvalues of $H_j$ are $(k-1)z/\sqrt{d_j}$ and $-z/\sqrt{d_j}$
+with the latter repeated $k-1$ times, for each eigenvalue $z$ of $Z_j$.
+By \eqref{eq:bounds} and $1/\sqrt{d_j}\le\sqrt{S/k}$ we have
+$I+H_j\succeq I/4$ for large $k$. By \eqref{eq:op} and Markov's
+inequality, taking $s_\rho$ small ensures $\max_j\norm{X_j}\le1/8$
+except with arbitrarily small probability. On this event
+\begin{equation}\label{eq:domain}
+ I+sH_j[A]+tX_j[A]\succeq I/8
+ \quad(0\le s,t\le1)
+\end{equation}
+for all compressions. In particular the full sample is feasible.
+If $S=o(1)$ this event has probability tending to one.
+
+\subsection{The determinant and its mean term}
+Suppress the block index when unambiguous. Replacing $d-m-1$ by $d$
+in \eqref{eq:gram} leaves, apart from the constant,
+$\frac d2\tr g(G[A]/\sqrt d)$. The summed constants cost
+$O(\ell^3 S/k)$. For the replacement error use
+$|\log(1+x)-x|\le Cx^2$ on $x\ge-7/8$. The nonlinear error is bounded by
+\[
+ C\ell\sum_j r_j\tr(G_j^2)/d_j=O_\rho(\ell kS),
+\]
+since compression decreases squared Frobenius norm and
+$\E\tr G_j^2\le C(kr_j)^2$ by the entry bounds. The remaining signed
+linear sum uses only independent Gaussian diagonals or zeros.
+At fixed $A$ its variance is at most $C\sum_j(\ell r_j)^3/d_j
+=C\ell^3 S/k$. A union bound over $2^k$ subsets gives
+$O_\rho(\ell^{3/2}\sqrt S)$, at most $O_\rho(\ell\sqrt{kS})$.
+
+For symmetric $H,X$ satisfying \eqref{eq:domain} we use
+\begin{equation}\label{eq:mixed}
+ \tr g(H+X)=\tr g(H)+\tr g(X)+\tr(g'(H)X)
+             +O(\norm H_*\norm X^2).
+\end{equation}
+Indeed differentiate $\tr g(H+tX)-\tr g(tX)$ in $t$ using the log
+determinant derivative. After removing the derivative at zero the
+integrand pairs $X$ with
+$g'(H+tX)-g'(tX)-g'(H)+g'(0)$.
+Since $g'(u)=u-1+(1+u)^{-1}$, only the inverse remains. For
+$R=(I+sH+vX)^{-1}$ the mixed derivative is
+$RHRXR+RXRHR$. Its nuclear norm is at most $C\norm H_*\norm X$ by
+\eqref{eq:domain}. Integrate over $[0,1]\times[0,t]$ and use
+$|\tr(AX)|\le\norm A_*\norm X$ to get \eqref{eq:mixed}.
+
+Apply this to $H_j[A],X_j[A]$. As
+$\norm{H_j[A]}_*\le2\ell\sqrt{r_j}\norm{Z_j}_F/\sqrt{d_j}$, the
+remainders after multiplying by $d_j$ sum in absolute value to at most
+\[
+ C\ell\sum_j\frac{\sqrt{r_j}\norm{Z_j}_F\norm{B_j}^2}{\sqrt{d_j}}
+       =O_\rho(\ell\sqrt{kS}).
+\]
+Indeed the expectation after removing $\ell$ is bounded by
+$Ck\sum_j r_j^{3/2}\norm{Z_j}_F/\sqrt{d_j}\le C\sqrt{kS}$
+by Cauchy--Schwarz. For the deterministic terms,
+\begin{equation}\label{eq:mean}
+ \sum_j d_j\tr g(H_j[A])=
+ \sum_j d_j\tr g(\ell Z_j/\sqrt{d_j})+O(\tau\ell).
+\end{equation}
+On the comparison intervals $|g'(x)|=x^2/(1+x)\le
+C\min(1,\lambda)|x|$, since $x\ge-3/4$ and $|x|\le C_1\lambda$.
+Thus changing $\ell-1$ to $\ell$ and discarding the $\ell-1$
+copies of $-Z_j/\sqrt{d_j}$ each cost at most
+$C\tau\ell\norm{Z_j}_F^2$ per block.
+
+\subsection{The linear fluctuations}
+The fluctuation in \eqref{eq:L} and the linear term of \eqref{eq:mixed}
+multiplied by $d_j$ are linear forms as in \eqref{eq:linear}. For the
+latter the coefficients are $\sqrt{d_j}\,g'(H_j[A])$, padded by zeros.
+Since $g'(0)=0$, one may pad before applying $g'$. On the mean spectra
+\[
+ \norm{g'(U)-g'(W)}_F
+   \le C\min(1,\lambda)\norm{U-W}_F .
+\]
+For the absolute bound use the inverse difference identity with
+$g'(U)=U-I+(I+U)^{-1}$. For $\lambda\le1$ use
+$g'(U)=U^2(I+U)^{-1}$, expand the product difference and use
+$\norm U,\norm W\le C_1\lambda$.
+
+It follows that each form has joint coefficient norm $O(\tau\ell)$.
+The difference from its full-set form has norm $O(\tau\sqrt{kb})$,
+since deletion changes at most $2kb$ copies of $Z_j$ in
+$\sqrt{d_j}H_j$ and the shift term simply uses $V_j$ on retained edges.
+For $\ell<k/2$, \eqref{eq:linear} and a union bound over $2^k$ sets
+cost $O_\rho(\tau\ell\sqrt k)$. For $\ell\ge k/2$ bound the full-set
+forms once at $O_\rho(\tau k)$, then use the union bound on the
+differences at $O_\rho(\tau k\sqrt b)$ for $b\ge1$. This avoids
+a factor $\sqrt k$ at full overlap.
+
+\subsection{Signed triangles}
+The remaining term in \eqref{eq:mixed} is $\tr g(X)$. Taylor expansion
+on $\norm X\le1/8$ gives
+\[
+ \sum_j d_j\tr g(X_j[A])=
+ \frac13\sum_j\frac{\tr(B_j[A]^3)}{\sqrt{d_j}}+
+ O\left(\ell\sum_j r_j\norm{B_j}^4/d_j\right).
+\]
+The remainder is $O_\rho(\ell kS)$ by \eqref{eq:op}. The cubic sum
+must retain its signs across blocks. Write $B_j=D_j+E_j$ where $D_j$
+consists of the within-vertex blocks and $E_j$ has those blocks zero.
+By compression $\norm{D_j}\le\norm{B_j}$, so
+\[
+                    T=\sum_j r_j\norm{E_j}^4/d_j=O_\rho(kS).
+\]
+
+For a single vertex $v$ put $D_{jv}=D_j[\{v\}]$. We have
+\begin{equation}\label{eq:D3}
+ \E\left(\sum_j\frac{\tr(D_{jv}^3)}{\sqrt{d_j}}\right)^2\le CS/k .
+\end{equation}
+Indeed the summands are independent and centred by sign symmetry.
+In a block of size $r$, the terms in $\tr D_{jv}^3$ with distinct
+indices group into six copies of each unordered triangle. Distinct
+triangles are uncorrelated because an edge occurs just once in the
+product. The second moment is $O(r^3)$. Writing $D=D_{jv}$, the terms
+with two indices are $3\sum_i D_{ii}\sum_{h\ne i}D_{ih}^2$.
+Condition on the off-diagonals. The conditional variance is at most
+$18\sum_i(\sum_{h\ne i}D_{ih}^2)^2$, of expectation $O(r^3)$.
+The diagonal cubes have total variance $O(r)$. Squaring the sum of
+the three groups costs at most a factor three. This proves
+\eqref{eq:D3}, including the case of zero diagonals. The maximum
+absolute sum over $k$ vertices is $O_\rho(\sqrt S)$ by a union bound,
+so pure diagonal terms cost $O_\rho(\ell\sqrt S)$.
+
+Two factors of $D_j$ give trace zero. One factor gives
+$3\tr(D_j[A]E_j[A]^2)$ by cyclicity. Conditional on all $E_j$ the
+weighted sum is centred Gaussian with variance at most
+\[
+ C\sum_j d_j^{-1}\norm{E_j[A]^2}_F^2\le C\ell T ,
+\]
+since the within-vertex entries are independent of the edges and each
+symmetric pair is repeated at most twice. On $T\le C_\rho kS$ the
+Gaussian tail and a union over $2^k$ choices give a simultaneous
+$O_\rho(k\sqrt{\ell S})$ bound.
+
+For three pairwise disjoint sets $U,V,W$ of total size $\ell$,
+write $E_j[U,V]$ for the corresponding rectangle. Consider
+\[
+ Z(U,V,W)=\sum_j d_j^{-1/2}
+ \tr\big(E_j[U,V]E_j[V,W]E_j[W,U]\big).
+\]
+Expose only the edges between $U,V$ and between $V,W$. Conditional
+on them the last rectangle uses independent centred edge vectors.
+The tail in \eqref{eq:linear} applies with squared coefficient norm
+\[
+ R=\sum_j d_j^{-1}\norm{E_j[U,V]E_j[V,W]}_F^2\le\ell T ,
+\]
+by the rank and operator norm bounds for the product. Here $R$ is
+measurable with respect to the exposed edges, whereas $T$ need not be.
+In particular
+\[
+ \PP\big(|Z(U,V,W)|>u,\ T\le C_\rho kS\big)
+ \le\PP\big(|Z(U,V,W)|>u,\ R\le C_\rho\ell kS\big)
+ \le 2e^{-cu^2/(C_\rho\ell kS)} .
+\]
+Thus $O_\rho(k\sqrt{\ell S})$ holds over all at most $4^k$ triples.
+Assign each vertex of $A$ independently to one of three parts with
+equal probabilities. Every ordered triple of distinct vertices occurs
+in the specified order with probability $1/27$. As $E_j$ has zero
+diagonal blocks, $\sum_j\tr(E_j[A]^3)/\sqrt{d_j}$ is exactly $27$
+times the assignment average of $Z(U,V,W)$. This proves the required
+bound for the last group.
+
+Combining the estimates in \eqref{eq:L} gives \eqref{eq:master}.
+When $S=o(1)$ its right side divided by $k\ell$ tends uniformly to
+zero for fixed $\rho$, since $\tau=O(1)$. Then let $\rho$ tend to zero.
+
+\subsection{Single vertices}
+There are no edges at a single vertex, so both the shift term and
+$H_j[\{v\}]$ vanish. We can sharpen the estimate directly, using the
+original density \eqref{eq:gram}. For a fixed vertex the summed
+constants are $O(S/k)$. The signed linear error in replacing $d-r-1$
+by $d$ has variance $O(S/k)$, and the signed cubic has second moment
+$O(S/k)$ by \eqref{eq:D3}. On the spectral event \eqref{eq:domain}
+with $\max_j\norm{X_j}\le1/8$, the two remaining errors are bounded by
+\[
+ C\sum_j \frac{r_j}{d_j}
+ \left(\tr D_{jv}^2+\norm{D_{jv}}^4\right).
+\]
+Its expectation is $O(S/k)$ by the single-vertex version of
+\eqref{eq:op}. A union bound over the $k$ vertices using Chebyshev's
+and Markov's inequalities proves \eqref{eq:singleton} when $S=o(1)$.
+This finishes Proposition~\ref{prop:uniform}.\hfill$\square$
+
+\section{Counting cliques with weights}\label{sec:weights}
+The full likelihood need not have a useful second moment without a
+cutoff. We impose a bound at every intersection size before counting.
+Choose positive deterministic thresholds $u_\ell$ for $1\le\ell\le k$.
+Let $\calG$ be membership in $\calD_k$ together with
+$L_{|A|}(A)\le u_{|A|}$ for every nonempty subset $A$. In the actual
+$n$-vertex sample give each $k$-set $T$ weight
+\[
+ W_T=L_k(T)\ind_{\calG(T)},\qquad
+ \mu=\E W_T=Q_k(\calG).
+\]
+Positive weight requires a $\chi$-clique. Feasibility and all tests on
+subsets of an intersection are inherited from either accepted set.
+
+\begin{lemma}\label{lem:overlap}
+If $|T\cap T'|=\ell\ge1$, then $\E W_TW_{T'}\le\mu u_\ell$.
+For disjoint sets the expectation is $\mu^2$. Consequently for
+$\mu>0$,
+\begin{equation}\label{eq:second}
+ \frac{\Var(\sum_T W_T)}{(\E\sum_T W_T)^2}
+ \le\frac1\mu\sum_{\ell=1}^k
+        \binom k\ell \frac{(k)_\ell}{(n)_\ell}u_\ell ,
+\end{equation}
+where $(m)_\ell=m(m-1)\cdots(m-\ell+1)$.
+\end{lemma}
+
+\begin{proof}
+Condition on the latent vectors at $A=T\cap T'$ and on its internal
+edge colours. The two extensions use disjoint remaining vectors and
+edge coins, hence are conditionally independent. Each conditional
+expectation is a function of the observed full Gram matrices and
+colours on $A$. Indeed two families with identical Gram matrices are
+related in each block by an isometry of their spans, which extends
+to an orthogonal map of the ambient space. The remaining labels are
+rotation invariant. A measurable representative can be obtained by
+taking the positive square root of the ordinary Gram matrix and
+padding its rows with zeros.
+
+For every nonnegative test function $h$ of these shared observations,
+restriction of measures gives
+\[
+ \E[W_T h]=\int_{\calG} h\,dQ_k
+ \le\int_{\calD_\ell}\ind_{\{L_\ell\le u_\ell\}}h\,dQ_\ell
+ =\int \ind_{\{L_\ell\le u_\ell\}} L_\ell h\,dP_\ell .
+\]
+Therefore the conditional expectation is at most $u_\ell$. Bound one
+factor by this and integrate the other to get the claim, also valid
+when $T=T'$. Disjoint sets are independent. For a fixed $T$ and a
+uniform $T'$, each specified $\ell$-subset of $T$ lies in $T'$ with
+probability $(k)_\ell/(n)_\ell$. Summing over choices bounds the
+probability of overlap at least $\ell$. Discarding the subtracted
+$\mu^2$ on intersecting pairs proves \eqref{eq:second}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sample}}
+Take $\rho=1/2$ in Proposition~\ref{prop:uniform}. By
+\eqref{eq:slope} and $D_0\ge0$,
+\[
+ M_\ell\le \tfrac12 k\ell\log2-\tfrac\gamma2\ell b.
+\]
+There exist absolute $c>0,C_2<\infty$ such that we can take
+\begin{equation}\label{eq:cut}
+ \log u_\ell=\tfrac12(k-1)\ell\log 2-c\ell b+C_2\ell(1+kS)
+\end{equation}
+and have $\mu\ge1/2$, after decreasing $s_0$. Indeed $\tau$ is
+bounded. For $\ell<k/2$, the ratio of
+$k\sqrt{\ell S}+\ell\sqrt k$ to $\ell b$ is at most
+$2\sqrt{S/\ell}+2/\sqrt k$. Choose $s_0$ small and $k$ large to
+absorb these errors into $\gamma\ell b/4$ after multiplication by
+their constants. For $\ell\ge k/2$, $k\sqrt{\ell S}\le
+\sqrt2\,\ell\sqrt{kS}$, and any fixed multiple of $k(1+\sqrt b)$
+is at most $\gamma\ell b/4+O(\ell)$ since $k\le2\ell$. All remaining
+errors, including the shift from $k$ to $k-1$, fit in $C_2\ell(1+kS)$.
+
+The probability of a specified $\chi$-clique is at least $\mu/u_k$,
+since $W_T\le u_k$ and vanishes otherwise. This proves
+\eqref{eq:sample} after increasing $C$. In \eqref{eq:second} use
+$(k)_\ell/(n)_\ell\le(k/n)^\ell$. At the first sample size in
+Theorem~\ref{thm:sample} the bound is at most
+\[
+ 2\sum_{\ell=1}^k\binom k\ell
+       \exp\{-(C-C_2)\ell(1+kS)-c\ell(k-\ell)\}.
+\]
+For $\ell<k/2$ use $\binom k\ell\le k^\ell$, and for $\ell\ge k/2$
+use $\binom k\ell\le(2e)^\ell$. Both sums vanish for
+$C>C_2+\log(2e)+1$. Chebyshev's inequality gives a positive count
+with probability tending to one.
+
+\para{The leading constant}
+Now $kS=o(1)$, so $\lambda\le\sqrt{kS}=o(1)$ and
+Lemma~\ref{lem:choice} gives $\tau=o(1)$. We claim that \eqref{eq:cut}
+can be replaced, for some absolute $c'>0$ and deterministic
+$\xi_k\to0$, by
+\begin{equation}\label{eq:fine}
+       \log u_\ell=\tfrac12(k-1)\ell\log2-c'\ell b+\xi_k\ell .
+\end{equation}
+For $\ell<k/2$ the last term of \eqref{eq:cut} can be absorbed by
+halving $c$. For $\ell\ge k/2$, \eqref{eq:master} costs
+$o(\ell)(1+\sqrt b)$ uniformly. The cubic bound on $g$ and
+\eqref{eq:bounds} imply
+\[
+ \left|\sum_j\frac{a_j^2}{s}\tr g(sZ_j/a_j)\right|
+ \le C s^2\lambda\sum_j\norm{Z_j}_F^2=O(\lambda).
+\]
+Consequently $f(s)-D_0\le O(\lambda)$ since $s\le1$ and $D_0\ge0$.
+The exact binomial correction now gives
+\[
+ M_\ell=\tfrac12(k-1)\ell f(s)+\tfrac\ell2(f(s)-D_0)
+ \le\tfrac12(k-1)\ell\log2-\tfrac\gamma2(1-1/k)\ell b+O(\lambda\ell).
+\]
+This proves \eqref{eq:fine} with $\mu\ge1/2$ and hence the refined
+probability estimate at $\ell=k$.
+
+For $n\ge(1+\eps)n_*$, the summands in \eqref{eq:second} with
+$\ell<k/2$ sum to $o(1)$ as before, since $k2^{(k-1)/2}/n\le e$.
+For $\ell\ge k/2$ retain $(k)_\ell=k!/b!$ and use
+$(n)_\ell\ge(1-o(1))n^\ell$ uniformly by $k^2/n=o(1)$.
+Stirling gives
+\[
+ \binom k\ell \frac{k!}{b!}(e/k)^\ell
+      \le C\sqrt k\, k^{2b}.
+\]
+Thus the remaining sum is at most
+\[
+ C\sqrt k\sum_{0\le b\le k/2}
+ \exp\{2b\log k-c'\ell b-(\log(1+\eps)-\xi_k)\ell\},
+ \qquad \ell=k-b .
+\]
+The $b=0$ term tends to zero exponentially, and for $b\ge1$ the
+negative term of order $kb$ dominates $2b\log k$. This proves
+Theorem~\ref{thm:sample}.\hfill$\square$
+
+\section{How much of the sample can survive?}\label{sec:delete}
+We return to $S=o(1)$ and a fixed exponential gap above $2^{k/2}$.
+For deletion, the cutoffs must retain mass tending to one. Our aim is
+to give each vertex approximately the same share of the clique count.
+Mean-square convergence suffices because it controls the total absolute
+error over \emph{any} set of vertices, even one chosen after sampling.
+
+\begin{lemma}[Weighted degrees]\label{lem:degrees}
+For $n\ge2^{(1/2+\eta)k}$ with fixed $\eta>0$, there are weights as in
+Section~\ref{sec:weights} with $\mu=1-o(1)$ for which
+\[
+ D_v=\binom{n-1}{k-1}^{-1}\sum_{T\ni v}W_T
+ \quad\text{satisfies}\quad
+                  \E(D_v-1)^2=o(1)
+\]
+uniformly in $v$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:bounds}, $D_0=O(1)$ and $|g(x)|\le Cx^2$ for
+$x\ge-3/4$, so $M_\ell\le C_3\ell^2$. Also
+$M_\ell\le(\log2)k\ell/2$. Proposition~\ref{prop:uniform} allows
+deterministic $h_k,e_k\downarrow0$ sufficiently slowly that
+$\mu=1-o(1)$ with
+\[
+ u_1=e^{h_k},\qquad
+ \log u_\ell=\min\{C_3\ell^2,(\log2)k\ell/2\}+e_k k\ell
+                 \quad(2\le\ell\le k).
+\]
+Indeed each of the two normalized maxima in that proposition tends
+to zero in probability, so one may use successive thresholds $1/m$
+once the failure probability is below $1/m$.
+
+Two independent uniform $k$-sets through $v$ intersect in at least
+$\ell$ vertices with probability at most $(k^2/(n-1))^{\ell-1}$ by
+the union bound on their remaining vertices. Lemma~\ref{lem:overlap}
+therefore gives
+\[
+ \E D_v^2\le\mu u_1+
+            \mu\sum_{\ell=2}^k(k^2/(n-1))^{\ell-1}u_\ell .
+\]
+For $2\le\ell\le\alpha k$ take $\alpha>0$ so small that eventually
+$2(C_3\alpha+e_k)\le(\log2)/4$. Then
+$\log u_\ell\le(\log2)k(\ell-1)/4$ as $\ell\le2(\ell-1)$.
+For $\ell>\alpha k$ we have $\ell/(\ell-1)=1+O(1/k)$, so eventually
+$\log u_\ell\le(1/2+\eta/2)(\log2)k(\ell-1)$.
+The sum in both ranges is $o(1)$ by geometric summation.
+Thus $\E D_v^2\le1+o(1)$ and $\E D_v=\mu\to1$.
+\end{proof}
+
+\subsection{Using larger cliques}
+Fix $1<\beta<1+2\eta$ and set $K=\lfloor\beta k\rfloor$,
+$n_0=\lfloor n/(2k)\rfloor$. Keep all dimensions, label distributions
+and the rule of the original experiment. Recompute the shift and
+colour at order $K$ with $a_j=\sqrt{d_j}/K$. This is legitimate
+because $S_K=(K/k)S=o(1)$ and $n_0\ge2^{(1/2+\eta')K}$ eventually
+for some fixed $\eta'>0$.
+
+On the $n_0$-vertex sample apply Lemma~\ref{lem:degrees} at order $K$.
+Every set $I$ inducing no $\chi$-coloured $K_k$ meets every
+positive-weight $K$-set in at most $k-1$ vertices. Double counting gives
+\[
+ |I|\le\sum_{v\in I}D_v+\sum_v|1-D_v|
+ \le \frac{k-1}{K}\sum_v D_v+\sum_v|1-D_v|.
+\]
+This holds simultaneously for all $I$. Cauchy--Schwarz bounds the
+expected last sum by $o(n_0)$, so $\E F_{n_0}/n_0\le1/\beta+o(1)$
+for this colour.
+
+Choose now the colour minimizing $\E F_{n_0}$ among the two colours,
+breaking ties in favour of red. This deterministic choice works for
+every fixed $\beta$ in the preceding upper bound. Taking the limit
+superior and then $\beta\uparrow1+2\eta$ gives
+$\E F_{n_0}/n_0\le p+o(1)$ for $p=(1+2\eta)^{-1}$.
+With the rule and colour frozen, $\E F_m/m$ is nonincreasing in $m$.
+Indeed intersect a maximizing set with a uniform smaller sample and
+take expectations. Consequently
+\begin{equation}\label{eq:expectation}
+        \sup_{n_0\le m\le n}\E F_m/m\le p+o(1).
+\end{equation}
+This proves the expectation assertion of Theorem~\ref{thm:main}.
+
+\subsection{An entropy bound for hereditary properties}
+The expectation estimate also controls much larger deviations.
+The key is to reveal only a sparse part of a witness to the deviation.
+Revealing the whole witness could cost entropy of order $n$.
+
+\begin{lemma}[Thinning]\label{lem:thinning}
+Let $P=\bigotimes_{i=1}^n P_i$ be a law of independent observations
+on standard Borel spaces. Suppose goodness of a subset is measurable
+from its indices and their observations alone, and passes to all
+further subsets. Let $F$ be the maximum size of a good set, with the
+empty set allowed. Retain each position independently with probability
+$s\in(0,1)$, independently of the observations, and let $F^{(s)}$ be
+the maximum on the retained positions. If $\E F^{(s)}\le p'sn$ and
+$0<p'\le q-s$ with $q\le1$, then
+\begin{equation}\label{eq:thinning}
+ \PP(F\ge qn)\le
+ \exp\{-n[\Ber(q-s\|p')-h(s)-s\log2]\},
+\end{equation}
+where $h(s)=-s\log s-(1-s)\log(1-s)$.
+\end{lemma}
+
+\begin{proof}
+Assume the event has positive probability. Condition $P$ on it to
+get $Q$, draw $Y\sim Q$ and choose the lexicographically first largest
+good set $I(Y)$. Then
+$D(Q\|P)=-\log\PP(F\ge qn)$.
+
+We construct indicators $T_i$ taking the values match, fresh and skip.
+The decision may use all of $Y$. Define the past as
+$\mathcal H_i=(Y_{<i},T_{<i})$. Write $R_i$ for the law of $Y_i$
+conditional on this past, under the joint experiment. Let $r_i^+$
+be the density with respect to $P_i$ of the conditional
+\emph{subprobability}
+\[
+       \PP(Y_i\in dx,\ i\in I(Y)\mid\mathcal H_i).
+\]
+These kernels admit measurable densities since $Q\ll P$, the earlier
+indicators are finite valued and the spaces are standard Borel.
+Equivalently one can take the density of the corresponding joint
+submeasure of $(\mathcal H_i,Y_i)$ with respect to
+$\mathcal L(\mathcal H_i)\otimes P_i$. Define
+\[
+ E_i=\{x:r_i^+(x)\ge s\},\qquad a_i=P_i(E_i),\qquad b_i=R_i(E_i).
+\]
+The omitted mass is at most $s$, whence
+$b_i\ge\PP(i\in I(Y)\mid\mathcal H_i)-s$.
+
+If $i\in I(Y)$ and $Y_i\in E_i$, declare a match with probability
+$s/r_i^+(Y_i)$, using an independent uniform variable. No other match
+is allowed. On a match output $Y_i$. Conditional on $\mathcal H_i$
+the measure of matched outputs is exactly $s\ind_{E_i}P_i$. If there
+is no match, declare fresh with probability $s(1-a_i)/(1-sa_i)$ and
+skip otherwise. For fresh output a new draw from $P_i$ conditioned
+on $E_i^c$, a case of probability zero when $a_i=1$. A skipped position
+is blank. The fresh output measure is $s\ind_{E_i^c}P_i$.
+
+Thus given the past the output has measure $sP_i$ on observations
+and mass $1-s$ on the blank. Earlier fresh outputs can be generated
+from independent seeds unused by the indicator decisions, with laws
+determined by $\mathcal H_i$. Conditioning additionally on those
+seeds leaves the same output law. Hence all outputs form exactly an
+independent thinning of $P$. Matched positions belong to $I(Y)$
+and have unchanged observations, so together they form a good set
+in the output. We conclude that
+\begin{equation}\label{eq:ab}
+ \bar a=\frac1n\sum_i\E a_i\le p',\qquad
+ \bar b=\frac1n\sum_i\E b_i\ge q-s.
+\end{equation}
+Indeed the expected number of matches is $sn\bar a$, and
+$|I(Y)|\ge qn$.
+
+It remains to charge the information about $Y$ revealed through the
+indicators. Write $\nu_i$ for the marginal law of $T_i$ and $H$ for
+discrete entropy $H(U)=-\sum_u \PP(U=u)\log\PP(U=u)$, averaged over the conditioning variable for conditional entropy. Comparing the joint law to
+$P\otimes\bigotimes_i\nu_i$ gives
+\begin{align*}
+ \sum_i \E D(R_i\|P_i)
+ &\le D\left(\mathcal L(Y,T)\,\middle\|\,P\otimes\bigotimes_i\nu_i\right)\\
+ &=D(Q\|P)+\sum_i H(T_i)-H(T\mid Y)\\
+ &\le D(Q\|P)+n[h(s)+s\log2].
+\end{align*}
+For the first line factor the joint density in the order
+$Y_1,T_1,Y_2,T_2,\ldots$ and discard the nonnegative expected
+conditional divergences of the indicators. Factoring instead with
+$Y$ first gives the equality by integrating the log conditional mass
+of $T$ minus $\sum_i\log\nu_i(T_i)$. Each $T_i$ is nonblank with
+probability $s$ and has at most two nonblank values.
+
+By Jensen's inequality for $t\log t$ on $E_i$ and its complement,
+$D(R_i\|P_i)\ge\Ber(b_i\|a_i)$. Averaging gives at least
+$\Ber(\bar b\|\bar a)$ by joint convexity, by applying
+Jensen to $t\log t$ with weights proportional to $y$ in each term
+$x\log(x/y)$. We use $0\log(0/y)=0$ for $y\ge0$. Since $R_i\ll P_i$,
+a zero denominator forces a zero numerator, so we may omit
+such terms in the weighted Jensen inequality.
+For $b\ge a$ the divergence increases in $b$ and decreases in $a$,
+as is seen by differentiation. Thus \eqref{eq:ab} bounds the average
+below by $\Ber(q-s\|p')$, proving \eqref{eq:thinning}.
+\end{proof}
+
+\newpage
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The observation at vertex $i$ consists of all its labels and independent
+uniform coins for its edges to earlier vertices. These observations
+are independent. Edges between retained vertices use only their own
+observations, and avoiding a fixed colour clique is hereditary.
+In particular the coupling in Lemma~\ref{lem:thinning} preserves every
+edge between matched vertices, including its coin.
+
+Take $s=1/k$. Given the retained indices, the induced colouring has
+the original law with the frozen parameters on the retained size
+$M\sim\mathrm{Bin}(n,s)$. On $M\ge n_0$ use \eqref{eq:expectation}.
+On $M<n_0$ use $F_M\le M$ and
+$\PP(M<sn/2)\le4/(sn)$ by Chebyshev's inequality. Thus
+$\E F^{(s)}\le(p+o(1))sn$. For fixed $q>p$ apply
+Lemma~\ref{lem:thinning} with $p'=p+o(1)$ chosen above this normalized
+expectation. As $s\to0$, continuity gives the claimed exponent, also
+for $q=1$. Avoiding both colours implies $F_n=n$, and
+$\Ber(1\|p)=\log(1+2\eta)$.
+\end{proof}
+
+\section*{Provenance and verification}
+The mathematics and text were generated with AI. \mbox{OpenAI} Codex
+prepared this manuscript from private working drafts dated
+20 December 2026. The geometric drafts supplied the
+Gaussian shift, the overlap argument and the sample-size refinements.
+The many-block estimate and entropy coupling came from parallel
+work in the same project. The deletion argument combines a bound
+on the weights through one vertex with a count of larger cliques.
+This version derives the single-vertex estimate directly from the
+Gram density and uses mean-square convergence of the weighted degrees.
+
+Earlier AI reviews by Claude Fable and Gemini Neon XHigh examined
+parts of the shift, overlap and deletion arguments. These reports
+predate the sample-size refinements. The accompanying
+\texttt{Checks.lean} verifies five auxiliary statements in Lean.
+They cover the bound on the root of \eqref{eq:root}, positivity of
+the transition polynomial, the resulting inequality for $\psi(u)$
+on $u\ge0$, the scalar inequality for $xg'(x)-g(x)$ and the
+deterministic weighted incidence bound in Section~\ref{sec:delete}.
+Neither main theorem has been formally verified. There has been no
+human review or peer review, and no priority claim is made.
+
+The proof uses standard background results including Brouwer's
+fixed point theorem and Stirling's formula.
+The recent Ramsey and geometric graph results provide context only.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} D. Brada\v{c}, \emph{Off-diagonal Ramsey numbers},
+\href{https://arxiv.org/abs/2605.28793v3}{arXiv:2605.28793v3}.
+\bibitem{Brouwer} L.\,E.\,J. Brouwer,
+\"Uber Abbildung von Mannigfaltigkeiten,
+\emph{Math. Ann.} \textbf{71} (1911), \mbox{97--115}.
+\bibitem{DLW} P. Deka, F. Luo and B. Wu,
+\emph{Rare event probabilities in random geometric graphs},
+\href{https://arxiv.org/abs/2510.09196v1}{arXiv:2510.09196v1}.
+\bibitem{DGLU} L. Devroye, A. Gy\"orgy, G. Lugosi and F. Udina,
+\href{https://luc.devroye.org/DevroyeGyorgyLugosiUdina-CliqueNumber-2011.pdf}{High-dimensional random geometric graphs and their clique number},
+\emph{Electron. J. Probab.} \textbf{16} (2011), 2481--2508.
+\bibitem{Erdos} P. Erd\H{o}s, \href{https://doi.org/10.1090/S0002-9904-1947-08785-1}{Some remarks on the theory of graphs},
+\emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+\bibitem{HMS} Z. Hunter, A. Milojevi\'c and B. Sudakov,
+\emph{Gaussian random graphs and Ramsey numbers},
+\href{https://arxiv.org/abs/2512.17718v2}{arXiv:2512.17718v2}.
+\bibitem{LN} Q. Lin and L. Niu, \emph{Sharper Ramsey lower bounds from refined Gaussian estimates},
+\href{https://arxiv.org/abs/2605.25843v2}{arXiv:2605.25843v2}.
+\bibitem{MSX} J. Ma, W. Shen and S. Xie,
+\emph{An exponential improvement for Ramsey lower bounds},
+\href{https://arxiv.org/abs/2507.12926v2}{arXiv:2507.12926v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

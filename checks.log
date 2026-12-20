@@ -1,0 +1,5 @@
+'GeometricChecks.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricChecks.transition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricChecks.transition_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricChecks.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricChecks.retained_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
